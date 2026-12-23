@@ -1,4 +1,4 @@
-import { trustChecks, clientLogos, heroTestimonial, CALENDLY_URL } from '@/data/site-content'
+import { trustChecks, clientLogos, heroTestimonial } from '@/data/site-content'
 import { Check, Star } from 'lucide-react'
 
 function DashboardMockup() {
@@ -72,36 +72,32 @@ function DashboardMockup() {
 
 export function HeroSection() {
   return (
-    <section className="hero-mesh relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <p className="mono text-muted-foreground mb-6 animate-hero-1">
-            Cleveland, OH — Serving Local &amp; Remote
+    <>
+      <section className="city-hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="hero-location">Web design &amp; lead generation in Cleveland, Ohio</p>
+          <h1 id="hero-title">Turn website visits<br />into <em>booked calls.</em></h1>
+          <p className="hero-summary">
+            We build websites and automate follow-up for assisted living communities,
+            churches, and local service businesses so every inquiry has a next step.
           </p>
-          <h1 className="display text-4xl sm:text-5xl lg:text-6xl mb-6 animate-hero-2">
-            Websites and lead systems for{' '}
-            <span className="text-brand-red">trust-based local brands.</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-lg mb-8 animate-hero-3">
-            We help assisted-living facilities, churches, and service brands turn attention
-            into calls, inquiries, and clients. You need clear messaging, strong conversion
-            points, and follow-up that actually happens.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-8 animate-hero-4">
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              Book A Strategy Call
+          <div className="hero-actions">
+            <a href="#book" className="btn-primary">
+              Book a free strategy call
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
             </a>
-            <a href="#services" className="btn-ghost">
-              See Our Work
-            </a>
+            <a href="#work" className="work-link">See our work <span aria-hidden="true">↓</span></a>
           </div>
-
+        </div>
+        <img className="skyline" src="/cleveland.svg" alt="" width="1600" height="360" />
+      </section>
+    
+    <section id="work" className="scroll-mt-20 py-16 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 className="display text-3xl mb-6">Our work</h2>
           <div className="space-y-2 animate-hero-5">
             {trustChecks.map((check) => (
               <div key={check} className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -126,10 +122,11 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="hidden md:block">
+        <div className="min-w-0">
           <DashboardMockup />
         </div>
       </div>
     </section>
+    </>
   )
 }
