@@ -1,12 +1,13 @@
 'use client'
 
+import { CALENDLY_URL } from '@/data/site-content'
 import Script from 'next/script'
 import { Reveal } from './reveal'
 
 export function CalendlySection() {
   return (
     <section id="book" className="band py-20 md:py-28">
-      <div className="max-w-4xl mx-auto px-6">
+      <div id="contact" className="scroll-mt-28 max-w-4xl mx-auto px-6">
         <Reveal>
           <div className="text-center mb-10">
             <p className="section-label mono justify-center mb-4">
@@ -23,12 +24,15 @@ export function CalendlySection() {
           </div>
         </Reveal>
 
+        <p className="text-center mb-5">
+          <a href={CALENDLY_URL} className="underline underline-offset-4">Open Calendly directly</a>
+        </p>
         <Reveal>
           <div className="rounded-2xl overflow-hidden border border-border">
             <div
               className="calendly-inline-widget"
-              data-url="https://calendly.com/acefluento/growth-strategy-call-with-nolan?hide_event_type_details=1&hide_gdpr_banner=1"
-              style={{ minWidth: '320px', height: '700px' }}
+              data-url={`${CALENDLY_URL}?hide_event_type_details=1&hide_gdpr_banner=1`}
+              style={{ width: '100%', height: '700px' }}
             />
           </div>
         </Reveal>
