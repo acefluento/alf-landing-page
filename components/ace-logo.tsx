@@ -1,3 +1,18 @@
+export function AcefluentoLogo() {
+  return (
+    <span className="inline-flex items-center gap-2 text-foreground">
+      <svg aria-hidden="true" viewBox="0 0 110 84" className="w-12 h-auto">
+        <path fill="#D61019" d="M1 78 46 5Q49 0 55 0H65Q71 0 74 6L88 33 66 39 59 26 46 48Q76 36 99 34Q50 48 23 82Q22 84 19 84H4Q-2 84 1 78Z" />
+        <path fill="#A00D18" d="M44 80Q62 52 92 38L109 78Q112 84 106 84H85Q82 84 81 81L74 67Q60 64 44 80Z" />
+      </svg>
+      <span className="flex flex-col font-sans leading-none">
+        <span className="text-[26px] font-extrabold tracking-[-0.045em]">Acefluento</span>
+        <span className="mt-1 text-[8px] font-bold tracking-[0.29em] uppercase">Digital Marketing</span>
+      </span>
+    </span>
+  )
+}
+
 export function AceMonolith({ className = 'w-8 h-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
