@@ -344,3 +344,90 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cleveland homepage */
+.city-hero {
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 108%, #444590, transparent 68%), #0f172a;
+}
+.city-hero .hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(8rem, 16vh, 11rem) 1rem 0;
+}
+.city-hero .hero-location {
+  font-weight: 600;
+  font-size: clamp(.72rem, 1.2vw, .88rem);
+  color: #c5d7ff;
+  letter-spacing: .035em;
+}
+.city-hero .hero-location::before {
+  content: '';
+  display: inline-block;
+  width: .48rem;
+  height: .48rem;
+  margin-right: .65rem;
+  border-radius: 50%;
+  background: #ff7169;
+  box-shadow: 0 0 14px #ff5864;
+  vertical-align: .1em;
+}
+.city-hero h1 {
+  margin: 1.5rem auto;
+  font-size: clamp(1.85rem, 9vw, 6.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+.city-hero em {
+  color: #ff847d;
+  font-style: normal;
+}
+.city-hero .hero-summary {
+  max-width: 39rem;
+  margin: auto;
+  color: #d0d9ec;
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.city-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 2rem;
+  margin-top: 2rem;
+}
+.city-hero .hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+  font-weight: 600;
+}
+.city-hero .hero-actions .btn-primary {
+  padding: 1.05rem 1.55rem;
+  background: #d2253e;
+  box-shadow: inset 0 1px #ffffff40, 0 8px 30px #d7263d36;
+}
+.city-hero .hero-actions .btn-primary:hover { background: #b91c2e; }
+.city-hero .work-link:hover { text-decoration: underline; }
+.city-hero .hero-actions a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.city-hero .skyline {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 820px;
+  max-width: none;
+  height: auto;
+  margin-top: -2vw;
+}
+@media (max-width: 540px) {
+  .city-hero .hero-copy { padding-top: 7rem; }
+  .city-hero .hero-actions { flex-direction: column; margin-top: 1.5rem; }
+  .city-hero .skyline { margin-top: 0; }
+}

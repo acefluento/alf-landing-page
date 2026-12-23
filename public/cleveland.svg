@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#5566ce" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#787bdb" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ff9385"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#393b76"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffe0ad"/><stop offset="1" stop-color="#ff685e"/>
+    </linearGradient>
+    <pattern id="lights" width="14" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#8799ec" d="M1 1h3v5H1zm7 10h3v5H8z"/>
+      <path fill="#ffbf96" d="M8 1h3v5H8z"/>
+    </pattern>
+    <pattern id="ripples" width="146" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 5h45m17 0h5m22 10h55M12 23h22m19-8h12" stroke="#a3b2ff" opacity=".26"/>
+    </pattern>
+    <path id="arch" d="M0 0q100-110 200 0M0 0q100-92 200 0M20-20v-42m20 27v-27m20 17v-17m20 12v-12m40 12v-12m20 17v-17m20 27v-27m20 42v-42"/>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h1600v290H0z"/>
+  <circle cx="811" cy="239" r="99" fill="url(#sun)"/>
+  <path d="M0 150h87v49h65v-35h35v47h75v-30h60v40h99v-55h31v-32h42v80h33v-26h70v24h56v-43h33v41h50v31h50v-14h42v13h68v-40h49v-65h36v71h68v-40h47v35h53v-60h43v48h57v-15h45v34h99v-71h58v46h49v107H0" fill="#484d96"/>
+  <path fill="#222957" d="M0 229h84v-34h100v34h103v-87h33v91h64V105h72v127h36v-45h56v45h92v-23h62v39h64v-10h34v17h120v-69h34v30h115v-97h61v76h42v-41h65v67h129v-70h47v48h137v91H0"/>
+  <g fill="#101932">
+    <!-- Terminal Tower -->
+    <path d="M539 276v-97h19v-54h10V94h7V74h6l8-24 8 24h6v20h7v31h10v54h19v97z"/>
+    <path stroke="#ffad93" stroke-width="2" d="M589 51V21m-15 62h30m-36 18h42"/>
+    <path fill="url(#lights)" d="M572 109h33v62h-33zm-9 72h52v60h-52z"/>
+    <!-- Key Tower -->
+    <path d="M972 268V121h8V92h10V62h8l12-33 12 33h8v30h10v29h8v147z"/>
+    <path stroke="#fcb49c" stroke-width="2" d="M1010 33V6m-19 62h38m-39-6 20-32 20 32"/>
+    <path fill="url(#lights)" d="M988 99h44v122h-44z"/>
+    <path d="M0 147h49v88h45v-62h35v53h96v-30h101v50h74v-72h46v79h209v-56h37v57h60v-22h23v37h83v-25h50v-88h41v79h130v-63h30v41h37V101l66 46v81h43v-43h51v41h117v-60h60v62h60v-95h57v163H0z"/>
+    <path fill="url(#lights)" d="M407 182h30v54h-30zm506-18h30v60h-30zm201-26 46 27v58h-46zm240 36h43v48h-43z"/>
+  </g>
+  <path fill="#0b1226" d="M0 275h1600v20H0z"/>
+  <g transform="translate(0 289)" stroke="#080f21" fill="none" stroke-width="4">
+    <use href="#arch"/><use href="#arch" x="200"/><use href="#arch" x="400"/>
+    <use href="#arch" x="1000"/><use href="#arch" x="1200"/><use href="#arch" x="1400"/>
+    <path d="M0-62h600m400 0h600" stroke-width="9"/>
+    <path d="M0-66h600m400 0h600" stroke="#ffcca0" stroke-dasharray="3 19" stroke-width="2"/>
+  </g>
+  <path fill="url(#lake)" d="M0 293h1600v67H0z"/>
+  <path fill="url(#ripples)" d="M0 293h1600v52H0z"/>
+  <path stroke="#ffac8c" opacity=".7" d="M728 296h154m-125 4h79m-25 4h48m-113 5h70m-31 4h49m-40 6h17m-8 7h20"/>
+</svg>
