@@ -1,5 +1,5 @@
 import { contactInfo } from '@/data/site-content'
-import { AceMonolith } from './ace-logo'
+import { AcefluentoLogo } from './ace-logo'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -7,17 +7,9 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border py-10">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
           <a href="/" className="flex items-center gap-3">
-            <AceMonolith className="w-7 h-auto text-background" />
-            <div className="flex flex-col">
-              <span className="text-lg font-black tracking-[-0.03em] text-foreground leading-none">
-                ACE
-              </span>
-              <span className="text-[8px] font-medium tracking-[0.35em] text-muted-foreground uppercase leading-none mt-0.5">
-                Strategic Growth Partners
-              </span>
-            </div>
+            <AcefluentoLogo />
           </a>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
