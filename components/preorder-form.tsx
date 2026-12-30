@@ -38,7 +38,7 @@ export function PreorderForm({ variant = 'card' }: { variant?: Variant }) {
       >
         <Check className="w-4 h-4" />
         <span className="text-sm font-semibold">
-          You&apos;re on the list. Check your email.
+          Thanks! We received your request.
         </span>
       </div>
     )
@@ -63,14 +63,14 @@ export function PreorderForm({ variant = 'card' }: { variant?: Variant }) {
           placeholder="your@email.com"
           disabled={pending}
           aria-label="Email address"
-          className={`flex-1 bg-transparent border-0 outline-none px-4 py-2 text-sm placeholder:text-muted-foreground/60 disabled:opacity-50 ${
-            isBanner ? 'text-white placeholder:text-white/40' : 'text-foreground'
+          className={`min-w-0 flex-1 bg-transparent border-0 outline-none px-4 py-2 text-sm placeholder:text-muted-foreground/60 disabled:opacity-50 ${
+            isBanner ? 'text-white placeholder:text-white/70' : 'text-foreground'
           }`}
         />
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-full transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 sm:px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-full transition-colors whitespace-nowrap"
         >
           {pending ? (
             <>
@@ -79,7 +79,7 @@ export function PreorderForm({ variant = 'card' }: { variant?: Variant }) {
             </>
           ) : (
             <>
-              Pre-Order
+              Request info
               <ArrowRight className="w-3.5 h-3.5" />
             </>
           )}
@@ -96,11 +96,11 @@ export function PreorderForm({ variant = 'card' }: { variant?: Variant }) {
         </p>
       )}
       <p
-        className={`text-[11px] mt-2 px-2 ${
+        className={`text-xs mt-2 px-2 ${
           isBanner ? 'text-white/40' : 'text-muted-foreground/60'
         }`}
       >
-        No spam. We&apos;ll only email you when the guide drops.
+        We’ll use your email to respond about the guide.
       </p>
     </form>
   )
