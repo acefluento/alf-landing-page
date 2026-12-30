@@ -1,5 +1,5 @@
 import { etsGuide } from '@/data/site-content'
-import { CountdownTimer } from './countdown-timer'
+import { Smartphone, Laptop, ShieldCheck, Sparkles } from 'lucide-react'
 import { PreorderForm } from './preorder-form'
 
 export function EtsLaunchBanner() {
@@ -42,35 +42,38 @@ export function EtsLaunchBanner() {
 
       <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal/30 bg-teal/10 px-3 py-1.5 mb-5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
-            </span>
-            <span className="mono text-teal">Live Launch</span>
-          </div>
-
-          <h2 className="display text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+          <p className="mono text-[#ff958e] mb-5">Digital guide</p>
+          <h2 className="display text-3xl sm:text-4xl lg:text-5xl text-white mb-5">
             {etsGuide.title}
           </h2>
-          <p className="text-white/70 text-lg mb-2">{etsGuide.subtitle}</p>
-          <p className="text-white/55 mb-6">
-            A practical digital download that helps beginners and intermediates set up
-            devices, stay safe online, organize digital accounts, and use modern tools with
-            confidence. No jargon. No guessing.
+          <p className="text-white/80 text-lg leading-relaxed mb-5">
+            Learn how to set up your devices, organize online accounts, and stay safe on the internet.
+            Follow plain-language guidance at your own pace or share it with someone you help.
           </p>
-          <p className="text-white/40 text-sm mb-6 italic">
-            Works great for churches, senior-focused nonprofits, and anyone helping
-            others navigate everyday technology.
+          <p className="text-white/70 mb-6">
+            Interested in a copy for yourself, your church, or a community group?
+            Request details by email.
           </p>
           <PreorderForm variant="banner" />
         </div>
-
-        <div className="flex flex-col items-center md:items-end gap-4">
-          <CountdownTimer />
-          <p className="mono text-white/50 text-center md:text-right">
-            Launching This Friday at 10:00 AM ET
-          </p>
+        <div className="mx-auto w-full max-w-md rounded-3xl border border-white/15 bg-[#101a30] p-6 sm:p-9 shadow-xl">
+          <h3 className="text-xl font-bold mb-5">Inside the guide</h3>
+          <ul className="divide-y divide-white/10">
+            {[
+              { Icon: Smartphone, topic: 'Phones', detail: 'Device setup and everyday settings' },
+              { Icon: Laptop, topic: 'Computers and the internet', detail: 'Browsing and managing accounts' },
+              { Icon: ShieldCheck, topic: 'Online safety', detail: 'Keeping your accounts safe' },
+              { Icon: Sparkles, topic: 'Getting started with AI', detail: 'Using AI for everyday tasks' },
+            ].map(({ Icon, topic, detail }) => (
+              <li key={topic} className="flex items-center gap-4 py-4">
+                <Icon aria-hidden="true" className="size-6 shrink-0 text-[#ff847d]" />
+                <div>
+                  <p className="font-semibold">{topic}</p>
+                  <p className="mt-1 text-sm text-white/65">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
