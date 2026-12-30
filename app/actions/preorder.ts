@@ -22,7 +22,6 @@ export async function submitPreorder(formData: FormData): Promise<PreorderResult
 
   const notifyTo = process.env.PREORDER_NOTIFY_TO || 'hello@acefluento.com'
   const fromAddress = process.env.RESEND_FROM || 'Acefluento <onboarding@resend.dev>'
-  const audienceId = process.env.RESEND_AUDIENCE_ID
 
   try {
     // 1) Notify the team
@@ -36,8 +35,8 @@ export async function submitPreorder(formData: FormData): Promise<PreorderResult
         from: fromAddress,
         to: [notifyTo],
         reply_to: email,
-        subject: `[ETS Guide] New pre-order signup: ${email}`,
-        html: `<p>New ETS Guide pre-order signup.</p><p><strong>Email:</strong> ${email}</p><p><em>Submitted ${new Date().toISOString()}</em></p>`,
+        subject: `[ETS Guide] New information request: ${email}`,
+        html: `<p>New ETS Guide information request.</p><p><strong>Email:</strong> ${email}</p><p><em>Submitted ${new Date().toISOString()}</em></p>`,
       }),
     })
 
@@ -57,12 +56,12 @@ export async function submitPreorder(formData: FormData): Promise<PreorderResult
       body: JSON.stringify({
         from: fromAddress,
         to: [email],
-        subject: "You're on the ETS Guide list",
+        subject: "Your ETS Guide request",
         html: `
           <div style="font-family:system-ui,sans-serif;max-width:520px;margin:0 auto;color:#18181B">
-            <h2 style="color:#AF222E;margin-bottom:8px">You're in.</h2>
-            <p>Thanks for pre-ordering The Everyday Technology Survival Guide.</p>
-            <p>The guide drops <strong>Friday at 10:00 AM ET</strong>. You'll get a download link the moment it goes live.</p>
+            <h2 style="color:#AF222E;margin-bottom:8px">Thanks for your interest.</h2>
+            <p>We received your request for information about The Everyday Technology Survival Guide.</p>
+            <p>For questions about individual or group copies, email hello@acefluento.com.</p>
             <p style="color:#71717A;font-size:13px;margin-top:32px">
               — Acefluento<br>
               <a href="https://www.acefluento.com" style="color:#AF222E">www.acefluento.com</a>
@@ -71,18 +70,6 @@ export async function submitPreorder(formData: FormData): Promise<PreorderResult
         `,
       }),
     }).catch((e) => console.error('[preorder] confirmation send failed', e))
-
-    // 3) Optional: add to Resend Audience for later broadcasts
-    if (audienceId) {
-      fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, unsubscribed: false }),
-      }).catch((e) => console.error('[preorder] audience add failed', e))
-    }
 
     return { ok: true }
   } catch (err) {
