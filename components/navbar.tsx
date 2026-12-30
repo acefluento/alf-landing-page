@@ -1,16 +1,28 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { navLinks, CALENDLY_URL } from '@/data/site-content'
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
+import { usePathname } from 'next/navigation'
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '@/components/ui/sheet'
 import { Menu } from 'lucide-react'
 import { AcefluentoLogo } from './ace-logo'
 
+const navLinks = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Packages', href: '/#pricing' },
+  { label: 'Products', href: '/#products' },
+  { label: 'ETS Guide', href: '/#ets-launch' },
+  { label: 'FAQs', href: '/#faqs' },
+]
+
 export function Navbar() {
+  const booking = usePathname()?.startsWith('/alf-reputation-engine') ? '#demo' : '/#book'
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -28,12 +40,12 @@ export function Navbar() {
           <AcefluentoLogo />
         </a>
 
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+              className="text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               {link.label}
             </a>
@@ -41,7 +53,7 @@ export function Navbar() {
         </div>
 
         <div className="hidden lg:block">
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm px-6 py-2.5">
+          <a href={booking} className="btn-primary text-sm px-6 py-2.5">
             Book Strategy Call
           </a>
         </div>
@@ -52,28 +64,23 @@ export function Navbar() {
               <Menu className="w-6 h-6" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="bg-background border-border w-[280px] sm:w-[320px] px-8 pt-10">
+          <SheetContent side="right" className="overflow-y-auto bg-background border-border w-[280px] sm:w-[320px] px-8 pt-10">
             <SheetTitle className="flex items-center gap-3 mb-10">
               <AcefluentoLogo />
             </SheetTitle>
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-muted-foreground hover:text-foreground font-medium text-lg py-3 border-b border-border transition-colors"
-                >
-                  {link.label}
-                </a>
+                <SheetClose asChild key={link.href}>
+                  <a href={link.href} className="text-muted-foreground hover:text-foreground font-medium text-lg py-3 border-b border-border transition-colors">
+                    {link.label}
+                  </a>
+                </SheetClose>
               ))}
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary text-sm mt-8"
-              >
-                Book Strategy Call
-              </a>
+              <SheetClose asChild>
+                <a href={booking} className="btn-primary text-sm mt-8">
+                  Book Strategy Call
+                </a>
+              </SheetClose>
             </div>
           </SheetContent>
         </Sheet>
