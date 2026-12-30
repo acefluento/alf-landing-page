@@ -4,7 +4,7 @@ import { Reveal } from '@/components/reveal'
 
 export function AlfCta() {
   return (
-    <section className="py-20 md:py-32 bg-brand-red">
+    <section id="demo" className="py-20 md:py-32 bg-brand-red">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="flex flex-col items-center text-center">
@@ -12,8 +12,7 @@ export function AlfCta() {
               Ready to take control of your reputation?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/70 leading-relaxed">
-              Join hundreds of leading brands using ALF to monitor and enhance their
-              reputation. Start your free trial today.
+              Book a call to see how review monitoring and family feedback requests could work for your community.
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
               <a
@@ -22,7 +21,7 @@ export function AlfCta() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white font-semibold rounded-full text-base transition-all hover:bg-black/80"
               >
-                Get Started Free
+                Book a demo
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
               <a

@@ -112,7 +112,7 @@ function ClassesCard() {
           <span key={t} className="pill text-xs">{t}</span>
         ))}
       </div>
-      <a href="#services" className="btn-ghost text-sm mt-auto">
+      <a href="#book" className="btn-ghost text-sm mt-auto">
         Inquire About Classes
       </a>
     </div>

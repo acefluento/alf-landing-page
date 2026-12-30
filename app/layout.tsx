@@ -1,3 +1,4 @@
+import { contactInfo } from '@/data/site-content'
 import type { Metadata, Viewport } from 'next'
 import { Manrope, Montserrat, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -95,6 +96,17 @@ export default function RootLayout({
       className={`${manrope.variable} ${montserrat.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Acefluento',
+            url: 'https://www.acefluento.com/',
+            telephone: '+1' + contactInfo.phone.replace(/\D/g, ''),
+            email: contactInfo.email,
+          }).replace(/</g, '\\u003c') }}
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
