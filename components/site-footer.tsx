@@ -25,6 +25,8 @@ export function SiteFooter() {
             >
               {contactInfo.email}
             </a>
+            <a href="/#book" className="hover:text-foreground">Book a call</a>
+            <a href="/alf-reputation-engine#demo" className="hover:text-foreground">ALF demo</a>
             <span>{contactInfo.location}</span>
           </div>
         </div>
