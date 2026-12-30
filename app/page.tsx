@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Navbar } from '@/components/navbar'
 import { HeroSection } from '@/components/hero-section'
 import { EtsLaunchBanner } from '@/components/ets-launch-banner'
-import { ServicesSection } from '@/components/services-section'
+import { TrustStrip, Services, Work, ProcessAndPackages } from '@/components/home-sections'
 import { ProblemStrip } from '@/components/problem-strip'
 import { ProductsSection } from '@/components/products-section'
 import { FaqSection } from '@/components/faq-section'
@@ -30,9 +30,12 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <EtsLaunchBanner />
-        <ServicesSection />
+        <TrustStrip />
         <ProblemStrip />
+        <Services />
+        <Work />
+        <ProcessAndPackages />
+        <EtsLaunchBanner />
         <ProductsSection />
         <FaqSection />
         <CtaSection />
