@@ -3,7 +3,15 @@ export function HeroSection() {
     <section className="city-hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="hero-location">Web design &amp; lead generation in Cleveland, Ohio</p>
-        <h1 id="hero-title">Turn website visits<br />into <em>booked calls.</em></h1>
+        <h1 id="hero-title">
+          Turn website visits<br />
+          into <em className="growth-mark">new customers.
+            <svg aria-hidden="true" viewBox="0 0 580 92" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+              <path className="growth-line" pathLength="1" d="M6 82 Q148 61 318 71 T495 60 L522 43 536 49 572 9" />
+              <path className="growth-tip" pathLength="1" d="M545 11 L572 9 570 36" />
+            </svg>
+          </em>
+        </h1>
         <p className="hero-summary">
           We build websites and automate follow-up for assisted living communities,
           churches, and local service businesses so every inquiry has a next step.

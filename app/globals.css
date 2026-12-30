@@ -375,7 +375,7 @@
 }
 .city-hero h1 {
   margin: 1.5rem auto;
-  font-size: clamp(1.85rem, 9vw, 6.4rem);
+  font-size: clamp(1.5rem, 8.1vw, 6.1rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -.065em;
@@ -383,6 +383,34 @@
 .city-hero em {
   color: #ff847d;
   font-style: normal;
+}
+.city-hero .growth-mark {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  margin: 0 .52em .28em 0;
+}
+.growth-mark svg {
+  position: absolute;
+  width: 110%;
+  left: 0;
+  bottom: -.24em;
+  color: #ff534e;
+  pointer-events: none;
+}
+@keyframes draw-growth {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .growth-mark path {
+    stroke-dasharray: 1;
+    animation: draw-growth 1.5s .2s ease-in-out both;
+  }
+  .growth-mark .growth-tip {
+    animation-duration: .3s;
+    animation-delay: 1.65s;
+  }
 }
 .city-hero .hero-summary {
   max-width: 39rem;
