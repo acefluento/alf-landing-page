@@ -1,65 +1,6 @@
-import { etsGuide, alfEngine, instructorClasses } from '@/data/site-content'
-import { CountdownTimer } from './countdown-timer'
+import { alfEngine, instructorClasses } from '@/data/site-content'
 import { Reveal } from './reveal'
-import { PreorderForm } from './preorder-form'
-import { Check, BookOpen, Shield, Monitor } from 'lucide-react'
-
-function EtsCard() {
-  return (
-    <div className="feature-card md:col-span-2 relative overflow-hidden">
-      <div className="absolute top-4 right-4">
-        <span className="mono text-teal bg-teal/10 px-3 py-1 rounded-full">
-          Pre-Order
-        </span>
-      </div>
-      <div className="grid md:grid-cols-2 gap-8 items-center">
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            <BookOpen className="w-5 h-5 text-brand-red" />
-            <p className="mono text-foreground/40">Digital Product</p>
-          </div>
-          <h3 className="display text-2xl sm:text-3xl mb-3">{etsGuide.title}</h3>
-          <p className="text-foreground/50 mb-2">{etsGuide.subtitle}</p>
-          <p className="text-sm text-foreground/30 mb-6">
-            {etsGuide.taglineTop} &mdash; {etsGuide.taglineBottom}
-          </p>
-
-          <div className="flex flex-wrap gap-2 mb-6">
-            {etsGuide.topics.map((topic) => (
-              <span key={topic} className="pill text-xs">
-                {topic}
-              </span>
-            ))}
-          </div>
-
-          <div className="space-y-2 mb-4">
-            {etsGuide.valueProps.map((prop) => (
-              <div key={prop} className="flex items-center gap-2 text-sm text-foreground/50">
-                <Check className="w-4 h-4 text-teal flex-shrink-0" />
-                {prop}
-              </div>
-            ))}
-          </div>
-
-          <p className="text-xs text-foreground/25 italic mb-6">
-            Also a great fit for churches, senior-focused nonprofits, and community
-            organizations helping members navigate everyday tech.
-          </p>
-
-          <PreorderForm variant="card" />
-        </div>
-
-        <div className="flex flex-col items-center gap-4">
-          <CountdownTimer compact />
-          <p className="mono text-foreground/30">Drops This Friday</p>
-          <p className="text-xs text-foreground/20 text-center max-w-xs">
-            {etsGuide.footer}
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
+import { Check, Shield, Monitor } from 'lucide-react'
 
 function AlfCard() {
   return (
@@ -136,9 +77,6 @@ export function ProductsSection() {
         </Reveal>
 
         <div className="grid md:grid-cols-2 gap-5">
-          <Reveal className="fade-up md:col-span-2">
-            <EtsCard />
-          </Reveal>
           <Reveal className="fade-left">
             <AlfCard />
           </Reveal>
